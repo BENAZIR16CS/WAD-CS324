@@ -1,15 +1,23 @@
 import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
+import path from "path";
+import { fileURLToPath } from "url";
 import compareRouter from "./routes/compare.js";
 import assessmentRouter from "./routes/assessment.js";
 import resultsRouter from "./routes/results.js";
 import exploreAdvisorRouter from "./routes/exploreAdvisor.js";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 const app = express();
 
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 // each member adds their own route here
 app.use("/api/compare", compareRouter);
